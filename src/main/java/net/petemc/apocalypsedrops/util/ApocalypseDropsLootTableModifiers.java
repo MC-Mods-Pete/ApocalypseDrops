@@ -18,6 +18,10 @@ public class ApocalypseDropsLootTableModifiers {
 
     private static final String ZOMBIE_TABLE = "minecraft:entities/zombie";
     private static final String HUSK_TABLE = "minecraft:entities/husk";
+    // Zombies from the Undead Nights mod. Matched by id only, so there is no dependency on that mod.
+    private static final String UN_HORDE_ZOMBIE_TABLE = "undeadnights:entities/horde_zombie";
+    private static final String UN_ELITE_ZOMBIE_TABLE = "undeadnights:entities/elite_zombie";
+    private static final String UN_DEMOLITION_ZOMBIE_TABLE = "undeadnights:entities/demolition_zombie";
 
     public static void modifyLootTables() {
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
@@ -26,6 +30,12 @@ public class ApocalypseDropsLootTableModifiers {
                 addDrops(tableBuilder, () -> ApocalypseDropsConfig.INSTANCE.enableZombieDrops);
             } else if (HUSK_TABLE.equals(id)) {
                 addDrops(tableBuilder, () -> ApocalypseDropsConfig.INSTANCE.enableHuskDrops);
+            } else if (UN_HORDE_ZOMBIE_TABLE.equals(id)) {
+                addDrops(tableBuilder, () -> ApocalypseDropsConfig.INSTANCE.enableUndeadNightsHordeZombieDrops);
+            } else if (UN_ELITE_ZOMBIE_TABLE.equals(id)) {
+                addDrops(tableBuilder, () -> ApocalypseDropsConfig.INSTANCE.enableUndeadNightsEliteZombieDrops);
+            } else if (UN_DEMOLITION_ZOMBIE_TABLE.equals(id)) {
+                addDrops(tableBuilder, () -> ApocalypseDropsConfig.INSTANCE.enableUndeadNightsDemolitionZombieDrops);
             }
         });
     }
