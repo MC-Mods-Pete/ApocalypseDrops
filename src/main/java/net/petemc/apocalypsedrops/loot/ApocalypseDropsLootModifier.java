@@ -41,7 +41,8 @@ public class ApocalypseDropsLootModifier extends LootModifier {
         Entity entity = context.getOptional(LootContextParams.THIS_ENTITY);
         EntityType<?> type = entity == null ? null : entity.getType();
         boolean enabled = (type == EntityTypes.ZOMBIE && ApocalypseDropsConfig.ENABLE_ZOMBIE_DROPS.get())
-                || (type == EntityTypes.HUSK && ApocalypseDropsConfig.ENABLE_HUSK_DROPS.get());
+                || (type == EntityTypes.HUSK && ApocalypseDropsConfig.ENABLE_HUSK_DROPS.get())
+                || undeadNightsDropsEnabled(type);
         if (!enabled) {
             return generatedLoot;
         }
@@ -57,6 +58,20 @@ public class ApocalypseDropsLootModifier extends LootModifier {
         roll(generatedLoot, random, Items.BLAZE_ROD, ApocalypseDropsConfig.BLAZE_ROD_DROP_CHANCE);
         roll(generatedLoot, random, Items.NETHER_WART, ApocalypseDropsConfig.NETHER_WART_DROP_CHANCE);
         return generatedLoot;
+    }
+
+    // Zombies from the Undead Nights mod are separate entity types. They are matched by id, so there is
+    // no dependency on that mod.
+    private static boolean undeadNightsDropsEnabled(EntityType<?> type) {
+        if (type == null) {
+            return false;
+        }
+        return switch (EntityType.getKey(type).toString()) {
+            case "undeadnights:horde_zombie" -> ApocalypseDropsConfig.ENABLE_UNDEAD_NIGHTS_HORDE_ZOMBIE_DROPS.get();
+            case "undeadnights:elite_zombie" -> ApocalypseDropsConfig.ENABLE_UNDEAD_NIGHTS_ELITE_ZOMBIE_DROPS.get();
+            case "undeadnights:demolition_zombie" -> ApocalypseDropsConfig.ENABLE_UNDEAD_NIGHTS_DEMOLITION_ZOMBIE_DROPS.get();
+            default -> false;
+        };
     }
 
     private static void roll(ObjectArrayList<ItemStack> loot, RandomSource random, Item item, ModConfigSpec.DoubleValue chance) {
