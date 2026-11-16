@@ -13,6 +13,19 @@ public class ApocalypseDropsConfig {
             .comment("If true, all the items below with a drop chance bigger than 0.0 will drop for Husks")
             .define("enableHuskDrops", true);
 
+    // Zombies from the Undead Nights mod, matched by entity id (no dependency on that mod)
+    public static final ForgeConfigSpec.BooleanValue ENABLE_UNDEAD_NIGHTS_HORDE_ZOMBIE_DROPS = BUILDER
+            .comment("If true, all the items below with a drop chance bigger than 0.0 will drop for Horde Zombies from the Undead Nights mod (no effect without Undead Nights)")
+            .define("enableUndeadNightsHordeZombieDrops", true);
+
+    public static final ForgeConfigSpec.BooleanValue ENABLE_UNDEAD_NIGHTS_ELITE_ZOMBIE_DROPS = BUILDER
+            .comment("If true, all the items below with a drop chance bigger than 0.0 will drop for Elite Zombies from the Undead Nights mod (no effect without Undead Nights)")
+            .define("enableUndeadNightsEliteZombieDrops", true);
+
+    public static final ForgeConfigSpec.BooleanValue ENABLE_UNDEAD_NIGHTS_DEMOLITION_ZOMBIE_DROPS = BUILDER
+            .comment("If true, all the items below with a drop chance bigger than 0.0 will drop for Demolition Zombies from the Undead Nights mod (no effect without Undead Nights)")
+            .define("enableUndeadNightsDemolitionZombieDrops", false);
+
     public static final ForgeConfigSpec.DoubleValue GUNPOWDER_DROP_CHANCE = chance("gunpowderDropChance", "Gunpowder", 0.2, false);
     public static final ForgeConfigSpec.DoubleValue BONE_DROP_CHANCE = chance("boneDropChance", "Bones", 0.12, false);
     public static final ForgeConfigSpec.DoubleValue STRING_DROP_CHANCE = chance("stringDropChance", "String", 0.06, false);
