@@ -69,6 +69,18 @@ public class ApocalypseDropsConfig implements ConfigData
     public boolean enableHuskDrops = true;
 
     @ConfigEntry.Gui.Tooltip()
+    @Comment("If true, all the items below with a drop chance bigger than 0.0 will drop for Horde Zombies from the Undead Nights mod (no effect without Undead Nights)")
+    public boolean enableUndeadNightsHordeZombieDrops = true;
+
+    @ConfigEntry.Gui.Tooltip()
+    @Comment("If true, all the items below with a drop chance bigger than 0.0 will drop for Elite Zombies from the Undead Nights mod (no effect without Undead Nights)")
+    public boolean enableUndeadNightsEliteZombieDrops = true;
+
+    @ConfigEntry.Gui.Tooltip()
+    @Comment("If true, all the items below with a drop chance bigger than 0.0 will drop for Demolition Zombies from the Undead Nights mod (no effect without Undead Nights)")
+    public boolean enableUndeadNightsDemolitionZombieDrops = false;
+
+    @ConfigEntry.Gui.Tooltip()
     @Comment("Change this value to adjust the chance for Gunpowder to drop | default: 0.2 | range: 0.0 - 1.0 (from 0% never to 100% always)")
     public double gunpowderDropChance = 0.2;
 

@@ -18,6 +18,10 @@ import java.util.function.DoubleSupplier;
 public class ApocalypseDropsLootTableModifiers {
     private static final Identifier ZOMBIE_ID = new Identifier("minecraft", "entities/zombie");
     private static final Identifier HUSK_ID = new Identifier("minecraft", "entities/husk");
+    // Zombies from the Undead Nights mod. Matched by id only, so there is no dependency on that mod.
+    private static final Identifier UN_HORDE_ZOMBIE_ID = new Identifier("undeadnights", "entities/horde_zombie");
+    private static final Identifier UN_ELITE_ZOMBIE_ID = new Identifier("undeadnights", "entities/elite_zombie");
+    private static final Identifier UN_DEMOLITION_ZOMBIE_ID = new Identifier("undeadnights", "entities/demolition_zombie");
 
     public static void modifyLootTables() {
         LootTableEvents.MODIFY.register((resourceManager, lootManager, id, tableBuilder, source) -> {
@@ -25,6 +29,12 @@ public class ApocalypseDropsLootTableModifiers {
                 addDrops(tableBuilder, () -> ApocalypseDropsConfig.INSTANCE.enableZombieDrops);
             } else if (HUSK_ID.equals(id)) {
                 addDrops(tableBuilder, () -> ApocalypseDropsConfig.INSTANCE.enableHuskDrops);
+            } else if (UN_HORDE_ZOMBIE_ID.equals(id)) {
+                addDrops(tableBuilder, () -> ApocalypseDropsConfig.INSTANCE.enableUndeadNightsHordeZombieDrops);
+            } else if (UN_ELITE_ZOMBIE_ID.equals(id)) {
+                addDrops(tableBuilder, () -> ApocalypseDropsConfig.INSTANCE.enableUndeadNightsEliteZombieDrops);
+            } else if (UN_DEMOLITION_ZOMBIE_ID.equals(id)) {
+                addDrops(tableBuilder, () -> ApocalypseDropsConfig.INSTANCE.enableUndeadNightsDemolitionZombieDrops);
             }
         });
     }
