@@ -1,6 +1,11 @@
 ApocalypseDrops Changelog
 =========================
 
+1.1.0-NeoForge-mc26.1
+---------------------
+New
+ - Undead Nights compatibility: Horde, Elite and Demolition Zombies from the Undead Nights mod can now drop the same items as normal zombies. Each zombie type can be switched on or off in the config (Demolition Zombies are off by default). Undead Nights is not required.
+
 1.0.2-NeoForge-mc26.1
 ---------------------
 New
