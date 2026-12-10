@@ -1,6 +1,13 @@
 ApocalypseDrops Changelog
 =========================
 
+1.1.0-NeoForge-mc1.21.1
+-----------------------
+New
+ - Undead Nights compatibility: Horde, Elite and Demolition Zombies from the Undead Nights mod can now drop the same items as normal zombies. Each zombie type can be switched on or off in the config (Demolition Zombies are off by default). Undead Nights is not required.
+Fixes
+ - The mod now only declares support for Minecraft 1.21 and 1.21.1. On 1.21.2 and newer it loaded but zombies and husks dropped nothing.
+
 1.0.2-NeoForge-mc1.21.1
 -----------------------
 New
