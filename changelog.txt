@@ -1,6 +1,13 @@
 ApocalypseDrops Changelog
 =========================
 
+1.1.0-Fabric-mc26.3
+-------------------
+New
+ - Undead Nights compatibility: Horde, Elite and Demolition Zombies from the Undead Nights mod can now drop the same items as normal zombies. Each zombie type can be switched on or off in the config (Demolition Zombies are off by default). Undead Nights is not required.
+Fixes
+ - The mod now only declares support for Minecraft 26.3. On 26.4 the server failed to start, use the 26.4 version of the mod there.
+
 1.0.2-Fabric-mc26.3
 -------------------
 New
