@@ -2,6 +2,7 @@ package net.petemc.apocalypsedrops.util;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 
@@ -27,6 +28,20 @@ public class ConfigChanceLootCondition implements LootItemCondition {
     @Override
     public MapCodec<LootItemRandomChanceCondition> codec() {
         return LootItemRandomChanceCondition.MAP_CODEC;
+    }
+
+    /**
+     * The chance is read from the config on every roll, so the result is never constant
+     * (null, like the vanilla random chance condition).
+     */
+    @Override
+    public Boolean constantValue(ConstantConditionEvaluationContext context) {
+        return null;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
+        // nothing to validate: no context parameters or references are used
     }
 
     @Override
